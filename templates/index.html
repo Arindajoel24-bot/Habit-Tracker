@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Tracker</title>
+</head>
+<body>
+    <h1>My Habit Tracker</h1>
+    <form action="/add" method="post">
+        <input type="text" name="habit" placeholder="Enter habit" required>
+        <button type="submit">Add Habit</button>
+    </form>
+
+    <h2>My Habits</h2>
+    <ul>
+        {% for habit in habits %}
+            <li>{{ habit[1] }}</li>
+        <form action="/delete/{{ habit[0] }}" method="post">
+            <button type="submit">Delete Habit</button>
+        </form>
+        {% endfor %}
+    </ul>
+</body>
+</html>
